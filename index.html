@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Application Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light">
+   
+    <div id="authScreen" class="auth-screen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1 id="authTitle">Sign In</h1>
+                <button id="themeToggle" class="theme-toggle">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+            </div>
+            
+            <form id="authForm" class="auth-form">
+                <div class="form-group">
+                    <label>📧 Email</label>
+                    <input type="email" id="email" placeholder="student@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>🔒 Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                
+                <div class="form-group" id="facultyGroup" style="display: none;">
+                    <label>🎓 Faculties (Select multiple)</label>
+                    <div class="faculty-checkboxes">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="faculty" value="Computer Science"> Computer Science
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="faculty" value="Business"> Business
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="faculty" value="Architecture"> Architecture
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="auth-button">Sign In</button>
+            </form>
+            
+            <p class="auth-toggle">
+                <span id="toggleText">Don't have an account?</span>
+                <button type="button" id="toggleAuthMode" class="toggle-link">Sign Up</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="main-app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>🎓 UniApply</h2>
+            </div>
+            
+            <div class="nav-links">
+                <button class="nav-btn active" data-page="universities">Universities</button>
+                <button class="nav-btn" data-page="applications">My Applications</button>
+                <button class="nav-btn" data-page="news">News</button>
+                <button class="nav-btn" data-page="competitions">Competitions</button>
+                <button class="nav-btn" data-page="profile">My Profile</button>
+            </div>
+            
+            <div class="nav-actions">
+                <button id="themeToggleMain" class="theme-toggle">
+                    <span class="sun-icon">☀️</span>
+                    <span class="moon-icon">🌙</span>
+                </button>
+                <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Content Area -->
+        <main class="content">
+            <!-- Universities Page -->
+            <div id="universitiesPage" class="page active">
+                <h2 class="page-title">Top Universities for Your Faculties</h2>
+                
+                <div class="region-tabs">
+                    <button class="region-tab active" data-region="Asia">Asia</button>
+                    <button class="region-tab" data-region="Europe">Europe</button>
+                    <button class="region-tab" data-region="US">United States</button>
+                </div>
+                
+                <div id="universityList" class="university-grid"></div>
+            </div>
+
+            <!-- Applications Page -->
+            <div id="applicationsPage" class="page">
+                <h2 class="page-title">My Applications</h2>
+                <div id="applicationsList" class="applications-grid"></div>
+            </div>
+
+            <!-- News Page -->
+            <div id="newsPage" class="page">
+                <h2 class="page-title">Latest News for Your Faculties</h2>
+                <div id="newsList" class="news-grid"></div>
+            </div>
+
+            <!-- Competitions Page -->
+            <div id="competitionsPage" class="page">
+                <h2 class="page-title">Competitions & Hackathons</h2>
+                <div id="competitionsList" class="competitions-grid"></div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profilePage" class="page">
+                <h2 class="page-title">My Profile</h2>
+                <div class="profile-container">
+                    <div class="profile-card">
+                        <div class="profile-icon">👤</div>
+                        <div class="profile-info">
+                            <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                            <p><strong>Faculties:</strong> <span id="profileFaculties"></span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-form">
+                        <h3>Academic Information</h3>
+                        <form id="academicForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>📝 IELTS Score</label>
+                                    <input type="number" id="ieltsScore" min="0" max="9" step="0.5" placeholder="7.5">
+                                </div>
+                                <div class="form-group">
+                                    <label>🎯 SAT Score</label>
+                                    <input type="number" id="satScore" min="400" max="1600" placeholder="1450">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>📄 Motivational Letter</label>
+                                <textarea id="motivationalLetter" rows="4" placeholder="Write your motivational letter here..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>🏆 Certificates & Achievements</label>
+                                <textarea id="certificates" rows="3" placeholder="List your certificates and achievements..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="save-button">Save Information</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Application Modal -->
+    <div id="applicationModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Apply to <span id="modalUniversityName"></span></h3>
+            <form id="applicationForm">
+                <input type="hidden" id="applyUniversityName">
+                <input type="hidden" id="applyUniversityLink">
+                
+                <div class="form-group">
+                    <label>Application Status</label>
+                    <select id="applicationStatus" required>
+                        <option value="Applied">Applied</option>
+                        <option value="Under Review">Under Review</option>
+                        <option value="Interview Scheduled">Interview Scheduled</option>
+                        <option value="Accepted">Accepted</option>
+                        <option value="Rejected">Rejected</option>
+                        <option value="Waiting List">Waiting List</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Application Date</label>
+                    <input type="date" id="applicationDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="applicationNotes" rows="3" placeholder="Any additional notes..."></textarea>
+                </div>
+                
+                <button type="submit" class="save-button">Save Application</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
